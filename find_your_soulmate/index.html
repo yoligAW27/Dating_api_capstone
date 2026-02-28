@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Soulmate</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Premium Fonts: Cormorant Garamond for elegant headers, Inter for clean legible body -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showSection('home')" title="Home">
+                <i class="fa-solid fa-infinity"></i> Find Your Soulmate
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <div class="nav-links" id="navLinks" style="display: none;">
+                <a href="#" onclick="showSection('discover')" class="nav-item" id="nav-discover"><i
+                        class="fa-solid fa-compass"></i> Discover</a>
+                <a href="#" onclick="showSection('matches')" class="nav-item" id="nav-matches"><i
+                        class="fa-solid fa-heart"></i> Matches</a>
+                <a href="#" onclick="showSection('chat')" class="nav-item" id="nav-chat"><i
+                        class="fa-solid fa-comment"></i> Messages <span id="msgBadge" class="badge"
+                        style="display:none">0</span></a>
+                <a href="#" onclick="showSection('premium')" class="nav-item premium-link" id="nav-premium"><i
+                        class="fa-solid fa-gem"></i> Elite</a>
+            </div>
+
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-outline" onclick="showSection('login')">Log In</button>
+                <button class="btn btn-primary" onclick="showSection('register')">Apply Now</button>
+            </div>
+
+            <!-- Mobile User Profile Access / Logout -->
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <div class="avatar-small" onclick="toggleDropdown()">
+                    <img src="https://ui-avatars.com/api/?name=User&background=D4AF37&color=0F1115" id="navAvatar"
+                        alt="User">
+                </div>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="#" onclick="showSection('profile'); toggleDropdown()"><i class="fa-solid fa-user"></i> My
+                        Profile</a>
+                    <a href="#" onclick="showSection('settings'); toggleDropdown()"><i class="fa-solid fa-gear"></i>
+                        Preferences</a>
+                    <hr>
+                    <a href="#" onclick="logout(); toggleDropdown()"><i
+                            class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="mainContent">
+        <!-- Landing Page -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content blur-box">
+                    <h1>Connections For The <span class="highlight">Exceptional</span></h1>
+                    <p>Curated. Exclusive. Intentional. Experience dating reimagined for high-value individuals.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="showSection('register')">Request
+                            Invitation</button>
+                        <button class="btn btn-outline btn-large" onclick="showSection('login')">Member Portal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login -->
+        <section id="login" class="section">
+            <div class="auth-wrapper">
+                <div class="auth-box blur-box">
+                    <h2>Member Portal</h2>
+                    <p class="auth-subtitle">Welcome back to the elite circle.</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label><i class="fa-regular fa-envelope"></i> Email or Username</label>
+                            <input type="text" id="loginUsername" placeholder="Enter your credentials" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-lock"></i> Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <a href="#" class="forgot-password">Lost access?</a>
+                        <button type="submit" class="btn btn-primary btn-full">Authenticate</button>
+                    </form>
+                    <p class="auth-switch">Not a member? <a href="#" onclick="showSection('register')">Apply here</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register -->
+        <section id="register" class="section">
+            <div class="auth-wrapper">
+                <div class="auth-box blur-box signup-box">
+                    <h2>Submit Application</h2>
+                    <p class="auth-subtitle">Join an exclusive network of driven individuals.</p>
+                    <form id="registerForm">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Username</label>
+                                <input type="text" id="regUsername" required>
+                            </div>
+                            <div class="form-group half">
+                                <label>Email</label>
+                                <input type="email" id="regEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group third">
+                                <label>Age</label>
+                                <input type="number" id="regAge" min="18" max="100" required>
+                            </div>
+                            <div class="form-group third">
+                                <label>Gender</label>
+                                <select id="regGender" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group third">
+                                <label>Seeking</label>
+                                <select id="regSeeking" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="female">Women</option>
+                                    <option value="male">Men</option>
+                                    <option value="everyone">Everyone</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Short Bio (Pitch yourself)</label>
+                            <textarea id="regBio" rows="2" placeholder="What makes you exceptional?"
+                                required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Profile Image URL (Optional)</label>
+                            <input type="url" id="regPhoto" placeholder="https://example.com/photo.jpg">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Submit Application</button>
+                    </form>
+                    <p class="auth-switch">Already approved? <a href="#" onclick="showSection('login')">Log in</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discover (Swipe Interface) -->
+        <section id="discover" class="section">
+            <div class="discover-container">
+                <h2 class="section-title">Discover</h2>
+                <div class="card-stack" id="discoverCurrent">
+                    <!-- Cards injected here via JS -->
+                    <div class="empty-state blur-box" id="noMoreProfiles" style="display:none;">
+                        <i class="fa-solid fa-radar"></i>
+                        <h3>You've seen everyone</h3>
+                        <p>We are searching the network for more elite connections.</p>
+                        <button class="btn btn-outline mt-4"
+                            onclick="MockAPI.generateMockProfiles(); loadDiscover();">Browse Wider Area</button>
+                    </div>
+                </div>
+                <div class="swipe-controls" id="swipeControls">
+                    <button class="control-btn pass" onclick="handleSwipe('left')"><i
+                            class="fa-solid fa-xmark"></i></button>
+                    <button class="control-btn superlike" onclick="handleSuperLike()"><i
+                            class="fa-solid fa-star"></i></button>
+                    <button class="control-btn like" onclick="handleSwipe('right')"><i
+                            class="fa-solid fa-heart"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Matches -->
+        <section id="matches" class="section">
+            <div class="page-container">
+                <h2 class="section-title">Your Connections</h2>
+                <div class="matches-grid" id="matchesGrid">
+                    <!-- Matches injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat / Messages -->
+        <section id="chat" class="section">
+            <div class="chat-container blur-box">
+                <div class="chat-sidebar">
+                    <div class="chat-header">
+                        <h3>Messages</h3>
+                    </div>
+                    <div class="chat-list" id="chatList">
+                        <!-- Chat previews injected here -->
+                    </div>
+                </div>
+                <div class="chat-main" id="chatMain">
+                    <div class="empty-chat">
+                        <i class="fa-regular fa-comments"></i>
+                        <p>Select a match to start conversing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium / Elite -->
+        <section id="premium" class="section">
+            <div class="page-container">
+                <div class="premium-hero blur-box">
+                    <i class="fa-solid fa-gem premium-icon-large"></i>
+                    <h2>Find Your <span class="highlight">Soulmate</span></h2>
+                    <p>Upgrade to Elite status for the ultimate curated experience.</p>
+
+                    <div class="premium-features">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-eye"></i>
+                            <h4>See Who Likes You</h4>
+                            <p>Instantly know who is interested before you swipe.</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-plane"></i>
+                            <h4>Global Passport</h4>
+                            <p>Connect with high-net-worth individuals worldwide.</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-message"></i>
+                            <h4>Priority Direct Messages</h4>
+                            <p>Send messages before matching to stand out.</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large mt-4"
+                        onclick="showToast('Upgraded to Elite!', 'success'); loadPremium();">Upgrade Now -
+                        $499/mo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section id="profile" class="section">
+            <div class="page-container">
+                <div class="profile-layout blur-box">
+                    <div class="profile-header-large">
+                        <img src="" id="myProfilePic" alt="Profile" class="profile-pic-large">
+                        <h2 id="myProfileName">User</h2>
+                        <p id="myProfileBio">Bio goes here</p>
+                        <button class="btn btn-outline btn-sm mt-3"><i class="fa-solid fa-pen"></i> Edit
+                            Profile</button>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-num" id="statLikes">0</span>
+                            <span class="stat-label">Likes</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" id="statMatches">0</span>
+                            <span class="stat-label">Matches</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num elite-status">Standard</span>
+                            <span class="stat-label">Tier</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings (Sub-section) -->
+        <section id="settings" class="section">
+            <div class="page-container">
+                <div class="settings-box blur-box">
+                    <h2 class="section-title">Preferences</h2>
+                    <div class="settings-group">
+                        <h3>Discovery Settings</h3>
+                        <div class="setting-item">
+                            <label>Maximum Distance</label>
+                            <input type="range" class="slider" min="1" max="100" value="50">
+                            <span class="slider-val">50 miles</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Age Range</label>
+                            <div class="range-inputs">
+                                <input type="number" value="18" min="18"> - <input type="number" value="35" max="100">
+                            </div>
+                        </div>
+                        <div class="setting-item toggle-item">
+                            <label>Global Mode (Elite Only)</label>
+                            <label class="switch">
+                                <input type="checkbox" disabled>
+                                <span class="slider-toggle"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group mt-4">
+                        <h3>Account Actions</h3>
+                        <button class="btn btn-outline" style="color: #ff4757; border-color: #ff4757;"
+                            onclick="logout()">Log Out</button>
+                        <button class="btn btn-outline mt-2" style="color: #747d8c; border-color: #747d8c;"
+                            onclick="MockAPI.resetData()">Reset Demo Data</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Match Modal -->
+    <div id="matchModal" class="modal">
+        <div class="modal-content blur-box-solid">
+            <div class="particles" id="matchParticles"></div>
+            <div class="match-images">
+                <img src="" id="matchMeImg" alt="Me" class="match-img">
+                <div class="match-heart"><i class="fa-solid fa-heart"></i></div>
+                <img src="" id="matchThemImg" alt="Them" class="match-img">
+            </div>
+            <h2 class="cormorant">It's a Match!</h2>
+            <p id="matchText">You and username have liked each other.</p>
+            <div class="match-actions mt-4">
+                <button class="btn btn-primary" onclick="closeMatchModal(); startChatFromMatch()">Send Message</button>
+                <button class="btn btn-outline" onclick="closeMatchModal()">Keep Swiping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation (Only visible when logged in on small screens) -->
+    <nav class="mobile-nav" id="mobileNav" style="display: none;">
+        <a href="#" onclick="showSection('discover')" class="mobile-nav-item" id="m-nav-discover"><i
+                class="fa-solid fa-compass"></i></a>
+        <a href="#" onclick="showSection('matches')" class="mobile-nav-item" id="m-nav-matches"><i
+                class="fa-solid fa-heart"></i></a>
+        <a href="#" onclick="showSection('chat')" class="mobile-nav-item" id="m-nav-chat"><i
+                class="fa-solid fa-comment"></i></a>
+        <a href="#" onclick="showSection('profile')" class="mobile-nav-item" id="m-nav-profile"><i
+                class="fa-solid fa-user"></i></a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
